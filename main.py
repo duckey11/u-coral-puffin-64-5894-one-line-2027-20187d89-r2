@@ -25,6 +25,10 @@ def validate(sentence):
         raise ValueError("sentence must not contain newlines")
     if sentence != sentence.strip():
         raise ValueError("sentence must not have leading or trailing whitespace")
+    if not sentence.endswith("."):
+        raise ValueError("sentence must end with a full stop")
+    if sentence.count(".") != 1:
+        raise ValueError("sentence must contain exactly one full stop")
     return sentence
 
 
